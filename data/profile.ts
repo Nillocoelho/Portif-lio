@@ -3,7 +3,7 @@ import type { ExperienceItem, ProjectItem, TechnologyCategory, WorkflowItem } fr
 
 export const profile = {
   name: "Danillo Coelho Barbosa",
-  brand: "Dan Coelho",
+  brand: "Danillo Coelho",
   role: "Desenvolvedor de Software Pleno 1",
   location: "João Pessoa, PB",
   availability: "Novos projetos sob consulta",
@@ -39,12 +39,12 @@ export const workflow: WorkflowItem[] = [
 
 export const projects: ProjectItem[] = [
   {
-    title: "Portfólio Dan Coelho",
+    title: "Portfólio Danillo Coelho",
     category: "Site",
     description: "Site profissional desenvolvido para apresentar meus serviços, reunir projetos e facilitar pedidos de orçamento.",
     highlights: ["Navegação responsiva", "Formulário integrado ao WhatsApp", "Metadados para busca e compartilhamento"],
     techs: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    image: { src: "/projects/portfolio.webp", alt: "Captura da página inicial do portfólio Dan Coelho", caption: "Captura do site" },
+    image: { src: "/projects/portfolio.webp", alt: "Captura da página inicial do portfólio Danillo Coelho", caption: "Captura do site" },
     github: contact.repository,
   },
   {

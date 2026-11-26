@@ -23,7 +23,7 @@ export function ContactForm({ projectTypes }: { projectTypes: string[] }) {
     }
 
     const url = whatsappLink([
-      "Olá, Dan! Gostaria de conversar sobre um projeto.",
+      "Olá, Danillo! Gostaria de conversar sobre um projeto.",
       `Nome: ${name}`,
       `E-mail: ${email}`,
       `Tipo de projeto: ${projectType}`,
@@ -57,7 +57,7 @@ export function ContactForm({ projectTypes }: { projectTypes: string[] }) {
       </label>
       <label id="form-consent" className="consent">
         <input type="checkbox" name="consent" required />
-        <span>Concordo em compartilhar estes dados com Dan Coelho pelo WhatsApp para receber retorno sobre meu projeto.</span>
+        <span>Concordo em compartilhar estes dados com Danillo Coelho pelo WhatsApp para receber retorno sobre meu projeto.</span>
       </label>
       <button className="button" type="submit"><MessageCircle size={19} aria-hidden="true" /> Continuar no WhatsApp</button>
       <div role="status" className="form-feedback">

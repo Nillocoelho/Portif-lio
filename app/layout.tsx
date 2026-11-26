@@ -8,9 +8,9 @@ const sans = Public_Sans({ subsets: ["latin"], variable: "--font-sans" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
 const serif = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-serif" });
 
-const title = "Dan Coelho | Desenvolvimento Web em João Pessoa";
-const description = "Dan Coelho desenvolve sites institucionais, landing pages, sistemas web e integrações de APIs para empresas e profissionais.";
-const socialImage = { url: "/opengraph-image", width: 1200, height: 630, alt: "Dan Coelho — Desenvolvimento web" };
+const title = "Danillo Coelho | Desenvolvimento Web em João Pessoa";
+const description = "Danillo Coelho desenvolve sites institucionais, landing pages, sistemas web e integrações de APIs para empresas e profissionais.";
+const socialImage = { url: "/opengraph-image", width: 1200, height: 630, alt: "Danillo Coelho — Desenvolvimento web" };
 
 export const viewport: Viewport = { themeColor: "#0f1a2b" };
 

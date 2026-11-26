@@ -15,7 +15,7 @@ export function Header() {
   return (
     <header className="site-header">
       <div className="shell header-row">
-        <Link className="brand" href="/#inicio">Dan Coelho<span>.</span></Link>
+        <Link className="brand" href="/#inicio">Danillo Coelho<span>.</span></Link>
         <nav className="desktop-nav" aria-label="Navegação principal">
           <ul>{links.map(({ href, label }) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
         </nav>

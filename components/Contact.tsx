@@ -17,7 +17,7 @@ export function Contact() {
           </div>
           <div>
             <span className="label">WhatsApp</span>
-            <a className="big" href={whatsappLink("Olá, Dan! Gostaria de conversar sobre um projeto.")} target="_blank" rel="noopener noreferrer">{contact.phone}</a>
+            <a className="big" href={whatsappLink("Olá, Danillo! Gostaria de conversar sobre um projeto.")} target="_blank" rel="noopener noreferrer">{contact.phone}</a>
           </div>
           <div className="contact-links">
             <a className="link" href={contact.github} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>

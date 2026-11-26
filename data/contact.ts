@@ -11,4 +11,4 @@ export function whatsappLink(message: string) {
   return `${contact.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
-export const quoteMessage = "Olá, Dan! Gostaria de solicitar um orçamento para um projeto web.";
+export const quoteMessage = "Olá, Danillo! Gostaria de solicitar um orçamento para um projeto web.";
