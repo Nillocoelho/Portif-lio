@@ -27,7 +27,7 @@ export function Hero() {
           </div>
           <figure className="hero-portrait">
             <div className="portrait-image">
-              <Image src={portrait} alt="Danillo Coelho" fill loading="eager" sizes="(max-width: 639px) 320px, 300px" placeholder="blur" />
+              <Image src={portrait} alt="Danillo Coelho" fill loading="eager" sizes="(max-width: 639px) 380px, (max-width: 1023px) 300px, 460px" placeholder="blur" />
             </div>
             <figcaption className="label"><span>Danillo Coelho</span><span>Full Stack</span></figcaption>
           </figure>

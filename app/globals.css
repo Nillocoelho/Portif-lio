@@ -55,14 +55,14 @@ svg { flex: none; }
 .hero { padding-block: clamp(56px, 9vw, 128px) clamp(48px, 6vw, 88px); }
 .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
 .hero-top .dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--accent); vertical-align: 1px; }
-.hero-main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(32px, 5vw, 80px); align-items: end; margin-top: clamp(32px, 5vw, 64px); }
-.hero h1 { font-size: clamp(2.75rem, 6.6vw, 6.75rem); line-height: 1; letter-spacing: -.03em; max-width: 14ch; }
+.hero-main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 34vw, 460px); gap: clamp(32px, 5vw, 72px); align-items: stretch; margin-top: clamp(32px, 5vw, 64px); }
+.hero h1 { font-size: clamp(2.75rem, 5.8vw, 6rem); line-height: 1; letter-spacing: -.03em; max-width: 14ch; }
 .hero h1 em { color: var(--accent); }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px clamp(28px, 4vw, 56px); margin-top: clamp(32px, 4vw, 56px); align-items: end; }
+.hero-grid { display: grid; gap: 28px; margin-top: clamp(28px, 3.5vw, 48px); }
 .hero-description { max-width: 40ch; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.55; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.hero-portrait { margin: 0; }
-.portrait-image { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper-deep); }
+.hero-portrait { margin: 0; display: flex; flex-direction: column; }
+.portrait-image { position: relative; flex: 1; min-height: 420px; overflow: hidden; background: var(--paper-deep); border-radius: 4px; }
 .portrait-image img { object-fit: cover; object-position: center 25%; }
 .hero-portrait figcaption { display: flex; justify-content: space-between; margin-top: 10px; }
 
@@ -178,8 +178,8 @@ svg { flex: none; }
 .footer-row a:hover { color: var(--ink); }
 
 @media (max-width: 1023px) {
-  .hero-main { grid-template-columns: minmax(0, 1fr) 220px; }
-  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-main { grid-template-columns: minmax(0, 1fr) 300px; }
+  .portrait-image { min-height: 360px; }
   .section-layout { grid-template-columns: minmax(0, 1fr); }
   .section-index { position: static; }
   .project { grid-template-columns: minmax(0, 1fr); }
@@ -204,7 +204,8 @@ svg { flex: none; }
   .shell { width: calc(100% - 40px); }
   .mobile-panel { padding-inline: 20px; }
   .hero-main { grid-template-columns: minmax(0, 1fr); }
-  .hero-portrait { max-width: 320px; }
+  .hero-portrait { max-width: 380px; }
+  .portrait-image { flex: none; min-height: 0; aspect-ratio: 4 / 5; }
   .facts, .form-row { grid-template-columns: minmax(0, 1fr); }
   .timeline li, .stack-list > div { grid-template-columns: minmax(0, 1fr); }
   .timeline li > div:last-child { grid-column: auto; }
