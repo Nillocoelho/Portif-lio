@@ -49,6 +49,7 @@ svg { flex: none; }
 .desktop-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9375rem; color: var(--muted); transition: color .15s ease; }
 .desktop-nav a:hover { color: var(--ink); }
 .header-cta { font-size: .9375rem; }
+.cta-short { display: none; }
 .mobile-nav { display: none; }
 
 /* Hero */
@@ -170,6 +171,12 @@ svg { flex: none; }
 .form-feedback { color: var(--muted); font-size: .9375rem; }
 .form-feedback:empty { display: none; }
 
+/* 404 */
+.not-found { display: grid; align-content: center; min-height: calc(100dvh - var(--header-height) - 85px); padding-block: 64px; }
+.not-found h1 { margin-top: 16px; font-size: clamp(2.75rem, 7vw, 6rem); line-height: 1; letter-spacing: -.03em; }
+.not-found h1 em { color: var(--accent); }
+.not-found-text { margin-block: 20px 32px; max-width: 46ch; color: var(--muted); font-size: 1.125rem; }
+
 /* Rodapé */
 .site-footer { background: var(--paper-deep); color: var(--muted); }
 .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 20px; border-top: 1px solid var(--line); font-size: .875rem; }
@@ -187,7 +194,8 @@ svg { flex: none; }
   .timeline li > div:last-child { grid-column: 2; }
 }
 @media (max-width: 899px) {
-  .desktop-nav, .header-cta { display: none; }
+  .desktop-nav { display: none; }
+  .header-cta { margin-left: auto; }
   .mobile-nav { display: block; }
   .nav-toggle { width: 44px; height: 44px; display: grid; place-items: center; margin-right: -10px; color: var(--ink); }
   .mobile-panel { position: absolute; inset: 100% 0 auto; padding: 8px 32px 24px; border-bottom: 1px solid var(--line); background: var(--paper); max-height: calc(100dvh - var(--header-height)); overflow-y: auto; }
@@ -202,6 +210,9 @@ svg { flex: none; }
 }
 @media (max-width: 639px) {
   .shell { width: calc(100% - 40px); }
+  .header-row { gap: 12px; }
+  .cta-full { display: none; }
+  .cta-short { display: inline; }
   .mobile-panel { padding-inline: 20px; }
   .hero-main { grid-template-columns: minmax(0, 1fr); }
   .hero-portrait { max-width: 380px; }

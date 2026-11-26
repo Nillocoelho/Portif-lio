@@ -45,8 +45,6 @@ export const projects: ProjectItem[] = [
     highlights: ["Navegação responsiva", "Formulário integrado ao WhatsApp", "Metadados para busca e compartilhamento"],
     techs: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     image: { src: "/projects/portfolio.webp", alt: "Captura da página inicial do portfólio Dan Coelho", caption: "Captura do site" },
-    demo: "#inicio",
-    demoLabel: "Ver o site",
     github: contact.repository,
   },
   {

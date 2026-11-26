@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Newsreader, Public_Sans } from "next/font/google";
 import { profile } from "@/data/profile";
 import { siteUrl } from "@/data/site";
@@ -11,6 +11,8 @@ const serif = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], vari
 const title = "Dan Coelho | Desenvolvimento Web em João Pessoa";
 const description = "Dan Coelho desenvolve sites institucionais, landing pages, sistemas web e integrações de APIs para empresas e profissionais.";
 const socialImage = { url: "/opengraph-image", width: 1200, height: 630, alt: "Dan Coelho — Desenvolvimento web" };
+
+export const viewport: Viewport = { themeColor: "#0f1a2b" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl ?? "http://localhost:3000"),
