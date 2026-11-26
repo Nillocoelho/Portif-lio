@@ -3,21 +3,31 @@ export type TechnologyCategory = {
   items: string[];
 };
 
+export type ProjectCategory = "Site" | "Aplicação web" | "Backend e API" | "Mobile";
+
 export type ProjectItem = {
   title: string;
-  subtitle: string;
+  category: ProjectCategory;
+  status?: string;
   description: string;
   highlights: string[];
-  implementedHighlights?: string[];
-  nextSteps?: string[];
   techs: string[];
+  image: { src: string; alt: string; caption: string };
+  nextSteps?: string[];
   plannedTechs?: string[];
-  github?: string | null;
-  readme?: string | null;
-  apiDocs?: string | null;
-  demo?: string | null;
-  category: string;
-  featured: boolean;
+  github?: string;
+  readme?: string;
+  apiDocs?: string;
+  demo?: string;
+  demoLabel?: string;
+};
+
+export type ServiceItem = {
+  id: "institutional" | "landing" | "system" | "integration";
+  title: string;
+  description: string;
+  features: string[];
+  message: string;
 };
 
 export type ExperienceItem = {
@@ -28,32 +38,7 @@ export type ExperienceItem = {
   highlights: string[];
 };
 
-export type HighlightItem = {
-  label: string;
-  value: string;
-};
-
 export type WorkflowItem = {
   title: string;
   description: string;
-};
-
-export type Profile = {
-  name: string;
-  role: string;
-  heroStack: string;
-  availability: string;
-  email: string;
-  phone: string;
-  github: string;
-  linkedin: string;
-  location: string;
-  bio: string;
-  about: string;
-  focusAreas: string[];
-  highlights: HighlightItem[];
-  workflow: WorkflowItem[];
-  technologies: TechnologyCategory[];
-  projects: ProjectItem[];
-  experiences: ExperienceItem[];
 };

@@ -1,197 +1,98 @@
-import type { Profile } from "@/types/portfolio";
+import { contact } from "@/data/contact";
+import type { ExperienceItem, ProjectItem, TechnologyCategory, WorkflowItem } from "@/types/portfolio";
 
-export const profile: Profile = {
+export const profile = {
   name: "Danillo Coelho Barbosa",
-  role: "Desenvolvedor Full Stack Pleno I",
-  heroStack: "React | TypeScript | Java | Python | PostgreSQL",
-  availability: "Full Stack Pleno I na WayHub",
-  email: "nillocoelho@gmail.com",
-  phone: "+55 83 99830-6184",
-  github: "https://github.com/Nillocoelho",
-  linkedin: "https://www.linkedin.com/in/nillocoelho/",
-  location: "Paraíba, Brasil",
-  bio: "Desenvolvedor Full Stack Pleno I na WayHub, com experiência em aplicações web, APIs REST, integrações, automações e bancos de dados. Atuo do frontend à infraestrutura, mantendo uma base sólida em backend.",
-  about: "Graduado em Sistemas para Internet pelo IFPB e pós-graduando em Análise e Processamento de Dados pelo IFMG. Atualmente desenvolvo soluções digitais na WayHub com React, TypeScript, Supabase, PostgreSQL e integrações. Tenho experiência anterior com Django, Flutter e aplicações corporativas.",
-  focusAreas: [
-    "Aplicações Full Stack com React, TypeScript e Supabase.",
-    "Modelagem relacional e consultas SQL em PostgreSQL.",
-    "Arquitetura em camadas com separação de responsabilidades.",
-    "Integração de sistemas e manutenção evolutiva.",
+  brand: "Dan Coelho",
+  role: "Desenvolvedor de Software Pleno 1",
+  location: "João Pessoa, PB",
+  availability: "Novos projetos sob consulta",
+  headline: "Desenvolvimento web que transforma ideias em soluções.",
+  tagline: "Crio sites profissionais, landing pages e aplicações web para empresas e profissionais que desejam fortalecer sua presença digital e otimizar seus negócios.",
+  resume: "/Curriculo-Danillo-Coelho-Full-Stack-Pleno-I.pdf",
+  about: [
+    "Sou Danillo Coelho, desenvolvedor de software com experiência no desenvolvimento, manutenção e evolução de aplicações web.",
+    "Trabalho com interfaces, APIs, integrações e bancos de dados. A experiência em frontend e backend me permite acompanhar o projeto da interface que o cliente usa até os dados que o sistema precisa organizar.",
+    "Antes de propor uma solução, procuro entender a rotina do negócio e o problema que a tecnologia precisa resolver.",
   ],
-  highlights: [
-    { label: "Posicionamento", value: "Full Stack Pleno I" },
-    { label: "Especialidade", value: "APIs REST" },
-    { label: "Banco de dados", value: "PostgreSQL" },
-  ],
-  workflow: [
-    {
-      title: "Análise do problema",
-      description:
-        "Entendimento de requisitos, definição de regras e desenho de contratos de API.",
-    },
-    {
-      title: "Implementação",
-      description:
-        "Desenvolvimento em camadas com validações de domínio, tratamento de exceções e documentação.",
-    },
-    {
-      title: "Qualidade e evolução",
-      description:
-        "Testes, revisão técnica e ajustes contínuos para manter estabilidade e facilidade de manutenção.",
-    },
-  ],
-  technologies: [
-    {
-      title: "Backend",
-      items: [
-        "Java",
-        "Spring Boot",
-        "Spring Web",
-        "Spring Data JPA",
-        "APIs REST",
-        "Integração de Sistemas",
-        "Arquitetura em Camadas",
-      ],
-    },
-    {
-      title: "Banco de Dados",
-      items: [
-        "PostgreSQL",
-        "SQL",
-        "Modelagem Relacional",
-        "Consultas Otimizadas",
-        "SQLite",
-      ],
-    },
-    {
-      title: "Ferramentas",
-      items: [
-        "Docker",
-        "Git",
-        "GitHub",
-        "Azure DevOps",
-        "Postman",
-        "Swagger/OpenAPI",
-      ],
-    },
-    {
-      title: "Boas práticas",
-      items: [
-        "Clean Code",
-        "SOLID",
-        "DTOs",
-        "Validações de domínio",
-        "Tratamento de exceções",
-        "Testes unitários",
-        "Versionamento",
-      ],
-    },
-    {
-      title: "Frontend/Mobile",
-      items: ["React", "Next.js", "Angular", "TypeScript", "JavaScript", "Flutter", "Dart", "Supabase"],
-    },
-  ],
-  projects: [
-    {
-      title: "API de Controle Financeiro",
-      subtitle: "Projeto backend Java/Spring Boot (em desenvolvimento).",
-      description:
-        "API REST em desenvolvimento para controle financeiro pessoal, construída com Java e Spring Boot, com foco em arquitetura em camadas, persistência com PostgreSQL e evolução planejada para autenticação, documentação da API e testes automatizados.",
-      highlights: [],
-      implementedHighlights: [
-        "Estrutura inicial em Spring Boot.",
-        "Organização em camadas com controllers, services, repositories e DTOs.",
-        "Modelagem das entidades principais.",
-        "Persistência com Spring Data JPA e PostgreSQL.",
-        "Endpoints iniciais para receitas e despesas.",
-      ],
-      nextSteps: [
-        "Autenticação com JWT.",
-        "Categorização de movimentações financeiras.",
-        "Filtros por mês, categoria e status.",
-        "Validações de regras de negócio.",
-        "Documentação com Swagger/OpenAPI.",
-        "Testes unitários com JUnit e Mockito.",
-        "Configuração com Docker.",
-      ],
-      techs: [
-        "Java",
-        "Spring Boot",
-        "Spring Web",
-        "Spring Data JPA",
-        "PostgreSQL",
-      ],
-      plannedTechs: ["JWT", "Swagger/OpenAPI", "Docker", "JUnit", "Mockito"],
-      github: null,
-      readme: null,
-      apiDocs: null,
-      demo: null,
-      category: "Backend Java",
-      featured: true,
-    },
-    {
-      title: "FinanTech",
-      subtitle: "Aplicativo mobile para gestão financeira offline-first.",
-      description:
-        "Aplicativo mobile de controle financeiro pessoal com funcionamento offline, persistência local em SQLite, filtros de despesas, totalizador mensal e notificações locais.",
-      highlights: [
-        "CRUD completo de despesas.",
-        "Filtros por status e ordenação.",
-        "Controle de contas pagas e em aberto.",
-        "Totalizador mensal.",
-        "Notificações locais.",
-        "Persistência offline com SQLite.",
-      ],
-      techs: [
-        "Flutter",
-        "Dart",
-        "SQLite",
-        "SharedPreferences",
-        "Local Notifications",
-      ],
-      github: "https://github.com/Nillocoelho/FinanTech",
-      readme: "https://github.com/Nillocoelho/FinanTech#readme",
-      apiDocs: null,
-      demo: null,
-      category: "Mobile / Offline-first",
-      featured: false,
-    },
-  ],
-  experiences: [
-    {
-      company: "WayHub",
-      role: "Desenvolvedor Full Stack Pleno I",
-      period: "2026 — Atual",
-      summary: "Desenvolvimento e evolução de aplicações web, automações e integrações com serviços externos, com atuação em frontend, backend e infraestrutura.",
-      highlights: ["React e TypeScript em aplicações web.", "Integrações de APIs e automações.", "PostgreSQL e Supabase.", "Docker, Linux e deploy em VPS."],
-    },
-    {
-      company: "Soft Performance",
-      role: "Desenvolvedor de Software",
-      period: "2025 — 2026",
-      summary:
-        "Atuação no desenvolvimento e manutenção de aplicações corporativas, com foco em evolução de funcionalidades, integração de dados, endpoints REST, sincronização de informações e colaboração com times de produto, QA e desenvolvimento.",
-      highlights: [
-        "Implementação e evolução de endpoints REST.",
-        "Apoio em rotinas de sincronização de dados.",
-        "Manutenção de funcionalidades em sistemas corporativos.",
-        "Colaboração com testes, documentação técnica e análise de requisitos.",
-        "Participação em fluxos de trabalho com Azure DevOps e sprints.",
-      ],
-    },
-    {
-      company: "ASSERT",
-      role: "Estagiário em Desenvolvimento de Software",
-      period: "2024 — 2025",
-      summary:
-        "Participação no desenvolvimento e manutenção evolutiva de sistemas internos, com contato com backend, frontend, versionamento, documentação e boas práticas de engenharia.",
-      highlights: [
-        "Apoio na manutenção de sistemas internos.",
-        "Evolução de funcionalidades com acompanhamento técnico.",
-        "Participação em ritos de time ágil.",
-        "Uso de Git para versionamento.",
-        "Apoio em documentação e testes.",
-      ],
-    },
+  qualifications: [
+    "Desenvolvedor de Software Pleno 1",
+    "Experiência em desenvolvimento Full Stack",
+    "Graduação em Sistemas para Internet pelo IFPB",
+    "Pós-graduação em Análise e Processamento de Dados pelo IFMG, em andamento",
   ],
 };
+
+export const technologies: TechnologyCategory[] = [
+  { title: "Frontend", items: ["React", "Next.js", "Angular", "TypeScript", "JavaScript", "HTML", "CSS"] },
+  { title: "Backend", items: ["Java", "Spring Boot", "Python", "Django", "APIs REST"] },
+  { title: "Banco de dados", items: ["PostgreSQL", "Supabase"] },
+  { title: "Infraestrutura", items: ["Docker", "Git", "Deploy e gerenciamento de aplicações"] },
+];
+
+export const workflow: WorkflowItem[] = [
+  { title: "Entendimento", description: "Conversamos sobre a necessidade e os objetivos do projeto." },
+  { title: "Planejamento", description: "Definimos escopo, funcionalidades, prazo e investimento." },
+  { title: "Desenvolvimento", description: "Desenvolvo a solução e apresento o progresso conforme o planejamento." },
+  { title: "Entrega", description: "Realizo os ajustes previstos e entrego o projeto funcional." },
+];
+
+export const projects: ProjectItem[] = [
+  {
+    title: "Portfólio Dan Coelho",
+    category: "Site",
+    description: "Site profissional desenvolvido para apresentar meus serviços, reunir projetos e facilitar pedidos de orçamento.",
+    highlights: ["Navegação responsiva", "Formulário integrado ao WhatsApp", "Metadados para busca e compartilhamento"],
+    techs: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    image: { src: "/projects/portfolio.webp", alt: "Captura da página inicial do portfólio Dan Coelho", caption: "Captura do site" },
+    demo: "#inicio",
+    demoLabel: "Ver o site",
+    github: contact.repository,
+  },
+  {
+    title: "API de Controle Financeiro",
+    category: "Backend e API",
+    status: "Em desenvolvimento",
+    description: "API REST para organizar receitas e despesas pessoais. O projeto tem endpoints iniciais e persistência em PostgreSQL.",
+    highlights: ["Cadastro inicial de receitas e despesas", "Modelagem das entidades financeiras", "Organização do código em camadas"],
+    nextSteps: ["Autenticação com JWT", "Categorias, filtros e validações", "Documentação OpenAPI", "Testes automatizados e configuração com Docker"],
+    plannedTechs: ["JWT", "Swagger/OpenAPI", "Docker", "JUnit", "Mockito"],
+    techs: ["Java", "Spring Boot", "Spring Data JPA", "PostgreSQL"],
+    image: { src: "/projects/api.webp", alt: "Diagrama de requisições para receitas e despesas e armazenamento no PostgreSQL", caption: "Diagrama ilustrativo" },
+  },
+  {
+    title: "FinanTech",
+    category: "Mobile",
+    status: "Projeto pessoal",
+    description: "Aplicativo de controle financeiro para registrar e acompanhar despesas mensais com armazenamento local.",
+    highlights: ["Cadastro, edição e filtros de despesas", "Resumo mensal e controle de pagamentos", "Lembretes locais e uso offline"],
+    techs: ["Flutter", "Dart", "SQLite", "SharedPreferences", "Notificações locais"],
+    image: { src: "/projects/finantech.webp", alt: "Mockup ilustrativo de uma tela móvel com resumo mensal e lista de despesas", caption: "Mockup ilustrativo" },
+    github: "https://github.com/Nillocoelho/FinanTech",
+    readme: "https://github.com/Nillocoelho/FinanTech#readme",
+  },
+];
+
+export const experiences: ExperienceItem[] = [
+  {
+    company: "WayHub",
+    role: profile.role,
+    period: "2026 — Atual",
+    summary: "Desenvolvimento e evolução de aplicações web com atuação em frontend, backend e infraestrutura.",
+    highlights: ["Interfaces com React e TypeScript", "APIs, automações e integrações", "PostgreSQL e Supabase", "Docker, Linux e publicação de aplicações"],
+  },
+  {
+    company: "Soft Performance",
+    role: "Desenvolvedor de Software",
+    period: "2025 — 2026",
+    summary: "Desenvolvimento e manutenção de aplicações corporativas em colaboração com times de produto, QA e engenharia.",
+    highlights: ["Evolução de endpoints REST", "Integração e sincronização de dados", "Análise de requisitos, testes e documentação"],
+  },
+  {
+    company: "ASSERT",
+    role: "Estagiário em Desenvolvimento de Software",
+    period: "2024 — 2025",
+    summary: "Apoio no desenvolvimento e na manutenção de sistemas com acompanhamento técnico.",
+    highlights: ["Frontend e backend", "Versionamento com Git", "Documentação e testes"],
+  },
+];

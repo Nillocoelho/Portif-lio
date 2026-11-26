@@ -1,33 +1,32 @@
+import { contact, quoteMessage, whatsappLink } from "@/data/contact";
+import { profile } from "@/data/profile";
+import { MobileNav } from "./MobileNav";
+import { Terminal } from "lucide-react";
+
 const links = [
-  { href: "#sobre", label: "Sobre" },
-  { href: "#tecnologias", label: "Tecnologias" },
-  { href: "#processo", label: "Processo" },
+  { href: "#inicio", label: "Início" },
+  { href: "#servicos", label: "Serviços" },
   { href: "#projetos", label: "Projetos" },
-  { href: "#experiencia", label: "Experiência" },
+  { href: "#sobre", label: "Sobre mim" },
   { href: "#contato", label: "Contato" },
 ];
 
 export function Header() {
   return (
-    <header className="fixed left-0 top-0 z-50 w-full border-b border-zinc-800/80 bg-zinc-950/75 backdrop-blur">
-      <nav
-        aria-label="Navegação principal"
-        className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4"
-      >
-        <a href="#" className="shrink-0 text-sm font-semibold text-zinc-100">
-          Danillo C. Barbosa
+    <header className="site-header">
+      <div className="shell header-row">
+        <a className="brand" href="#inicio">
+          <span className="brand-mark"><Terminal aria-hidden="true" size={19} /></span>
+          {profile.brand}
         </a>
-
-        <ul className="flex items-center gap-4 overflow-x-auto text-xs text-zinc-400 sm:gap-6 sm:text-sm">
-          {links.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} className="transition hover:text-zinc-100">
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+        <nav className="desktop-nav" aria-label="Navegação principal">
+          <ul>{links.map(({ href, label }) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
+        </nav>
+        <a className="button button-header" href={whatsappLink(quoteMessage)} target="_blank" rel="noopener noreferrer">
+          Solicitar orçamento
+        </a>
+        <MobileNav links={links} whatsapp={contact.whatsapp} />
+      </div>
     </header>
   );
 }

@@ -1,50 +1,59 @@
 import { About } from "@/components/About";
 import { Contact } from "@/components/Contact";
-import { Experience } from "@/components/Experience";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Projects } from "@/components/Projects";
+import { Services } from "@/components/Services";
 import { TechStack } from "@/components/TechStack";
 import { Workflow } from "@/components/Workflow";
-import { profile } from "@/data/profile";
+import { contact } from "@/data/contact";
+import { profile, technologies } from "@/data/profile";
+import { services } from "@/data/services";
+import { siteUrl } from "@/data/site";
 
 export default function Home() {
-  const personStructuredData = {
+  const personId = `${siteUrl ?? ""}#dan-coelho`;
+  const structuredData = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: profile.name,
-    jobTitle: profile.role,
-    email: profile.email,
-    telephone: profile.phone,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: profile.location,
-      addressCountry: "BR",
-    },
-    sameAs: [profile.github, profile.linkedin],
-    knowsAbout: profile.technologies.flatMap((category) => category.items),
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": personId,
+        name: profile.name,
+        alternateName: profile.brand,
+        jobTitle: profile.role,
+        url: siteUrl,
+        image: siteUrl ? new URL("/foto.jpg", siteUrl).href : "/foto.jpg",
+        email: contact.email,
+        telephone: contact.phone,
+        sameAs: [contact.github, contact.linkedin],
+        knowsAbout: technologies.flatMap(({ items }) => items),
+      },
+      ...services.map(({ title, description }) => ({
+        "@type": "Service",
+        name: title,
+        description,
+        provider: { "@id": personId },
+        url: `${siteUrl ?? ""}#servicos`,
+      })),
+    ],
   };
 
   return (
-    <main
-      id="main-content"
-      className="relative min-h-screen overflow-x-hidden bg-zinc-950 text-zinc-100"
-    >
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personStructuredData) }}
-      />
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[680px] bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.12),_transparent_58%)]" />
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <Header />
-      <Hero />
-      <About />
-      <TechStack />
-      <Workflow />
-      <Projects />
-      <Experience />
-      <Contact />
+      <main id="main-content" tabIndex={-1}>
+        <Hero />
+        <Services />
+        <Projects />
+        <About />
+        <TechStack />
+        <Workflow />
+        <Contact />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

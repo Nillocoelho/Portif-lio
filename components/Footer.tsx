@@ -1,13 +1,17 @@
-import { profile } from "@/data/profile";
+import { MessageCircle } from "lucide-react";
+import { contact, whatsappLink } from "@/data/contact";
+import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 
 export function Footer() {
   return (
-    <footer className="mx-auto w-full max-w-6xl px-6 pb-10 pt-6 text-sm text-zinc-500">
-      <div className="border-t border-zinc-800 pt-6">
-        <p>
-          (c) {new Date().getFullYear()} {profile.name}. Desenvolvedor Backend
-          Java Jr.
-        </p>
+    <footer className="site-footer">
+      <div className="shell footer-row">
+        <p>© {new Date().getFullYear()} Danillo Coelho. Desenvolvedor de Software.</p>
+        <ul>
+          <li><a href={contact.github} target="_blank" rel="noopener noreferrer"><GitHubIcon className="size-4" /> GitHub</a></li>
+          <li><a href={contact.linkedin} target="_blank" rel="noopener noreferrer"><LinkedInIcon className="size-4" /> LinkedIn</a></li>
+          <li><a href={whatsappLink("Olá, Dan! Vi seu portfólio e gostaria de conversar.")} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} aria-hidden="true" /> WhatsApp</a></li>
+        </ul>
       </div>
     </footer>
   );

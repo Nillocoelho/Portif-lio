@@ -1,38 +1,20 @@
-import { profile } from "@/data/profile";
-import { ProjectCard } from "./ProjectCard";
+import { projects } from "@/data/profile";
+import type { ProjectCategory } from "@/types/portfolio";
 import { Section } from "./Section";
 import { SectionHeading } from "./SectionHeading";
+import { ProjectCard } from "./ProjectCard";
 
-function getProjectPriority(title: string): number {
-  if (title === "API de Controle Financeiro") return 0;
-  if (title === "FinanTech") return 1;
-  return 2;
-}
+const categoryOrder: ProjectCategory[] = ["Site", "Aplicação web", "Backend e API", "Mobile"];
 
 export function Projects() {
-  const featuredProjects = [...profile.projects].sort((a, b) => {
-    const byFeatured = Number(b.featured) - Number(a.featured);
-    if (byFeatured !== 0) return byFeatured;
-    return getProjectPriority(a.title) - getProjectPriority(b.title);
-  });
+  const orderedProjects = [...projects].sort((a, b) => categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category));
 
   return (
-    <Section id="projetos">
-      <SectionHeading
-        eyebrow="Projetos"
-        title="Projetos em destaque"
-        description="Projetos construídos para resolver problemas reais, com foco em backend, arquitetura, dados e qualidade técnica."
-      />
-
-      <div className="mt-10 grid gap-6 xl:grid-cols-3">
-        {featuredProjects.map((project, index) => (
-          <ProjectCard
-            key={project.title}
-            project={project}
-            index={index}
-            isPrimary={index === 0 && project.title === "API de Controle Financeiro"}
-          />
-        ))}
+    <Section id="projetos" className="project-section">
+      <SectionHeading id="projetos" eyebrow="Portfólio" title="Projetos selecionados"
+        description="Conheça um pouco do meu trabalho com interfaces web, APIs e aplicativos." />
+      <div className="projects-grid">
+        {orderedProjects.map((project, index) => <ProjectCard key={project.title} project={project} featured={index === 0} />)}
       </div>
     </Section>
   );
