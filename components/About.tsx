@@ -10,7 +10,9 @@ export function About() {
       <SectionHeading id="sobre" title={<>Da interface à <em>estrutura</em> por trás dela</>} />
       <div className="about-copy section-body">
         {profile.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-        <a className="link" href={profile.resume} download><Download size={16} aria-hidden="true" /> Baixar currículo (PDF)</a>
+        <a className="button button-solid resume-button" href={profile.resume} download>
+          <Download size={20} aria-hidden="true" /> Baixar currículo <span className="resume-meta">PDF · 46 KB</span>
+        </a>
       </div>
       <div className="facts">
         <div><h3>Atuação</h3><p>{profile.qualifications[0]}</p><p>{profile.qualifications[1]}</p></div>
