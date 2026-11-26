@@ -10,11 +10,11 @@ export function Projects() {
   const orderedProjects = [...projects].sort((a, b) => categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category));
 
   return (
-    <Section id="projetos" className="project-section">
-      <SectionHeading id="projetos" eyebrow="Portfólio" title="Projetos selecionados"
-        description="Conheça um pouco do meu trabalho com interfaces web, APIs e aplicativos." />
-      <div className="projects-grid">
-        {orderedProjects.map((project, index) => <ProjectCard key={project.title} project={project} featured={index === 0} />)}
+    <Section id="projetos" index="02" label="Projetos">
+      <SectionHeading id="projetos" title={<>Trabalhos <em>selecionados</em></>}
+        description="Interfaces web, APIs e aplicativos — com o que já foi entregue e o que ainda está em andamento." />
+      <div className="project-list section-body">
+        {orderedProjects.map((project) => <ProjectCard key={project.title} project={project} />)}
       </div>
     </Section>
   );

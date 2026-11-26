@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { profile } from "@/data/profile";
 import { siteUrl } from "@/data/site";
 import "./globals.css";
+
+const sans = Geist({ subsets: ["latin"], variable: "--font-sans" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif" });
 
 const title = "Dan Coelho | Desenvolvimento Web em João Pessoa";
 const description = "Dan Coelho desenvolve sites institucionais, landing pages, sistemas web e integrações de APIs para empresas e profissionais.";
@@ -26,7 +31,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" className={`${sans.variable} ${mono.variable} ${serif.variable}`}>
       <body>
         <a href="#main-content" className="skip-link">Ir para o conteúdo principal</a>
         {children}

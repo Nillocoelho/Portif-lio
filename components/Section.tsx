@@ -1,9 +1,14 @@
 import type { ReactNode } from "react";
 
-export function Section({ id, className = "", children }: { id: string; className?: string; children: ReactNode }) {
+type SectionProps = { id: string; index: string; label: string; className?: string; children: ReactNode };
+
+export function Section({ id, index, label, className = "", children }: SectionProps) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className={`section ${className}`} tabIndex={-1}>
-      <div className="shell">{children}</div>
+      <div className="shell section-layout">
+        <p className="section-index label" aria-hidden="true"><span>{index}</span><span>{label}</span></p>
+        <div>{children}</div>
+      </div>
     </section>
   );
 }

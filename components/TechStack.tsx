@@ -4,16 +4,16 @@ import { SectionHeading } from "./SectionHeading";
 
 export function TechStack() {
   return (
-    <Section id="tecnologias" className="tech-section">
-      <SectionHeading id="tecnologias" eyebrow="Tecnologias" title="Ferramentas que uso no desenvolvimento" />
-      <div className="tech-grid">
+    <Section id="tecnologias" index="04" label="Stack">
+      <SectionHeading id="tecnologias" title="Ferramentas do dia a dia" />
+      <dl className="stack-list section-body">
         {technologies.map(({ title, items }) => (
           <div key={title}>
-            <h3>{title}</h3>
-            <ul className="tags">{items.map((item) => <li key={item}>{item}</li>)}</ul>
+            <dt className="label">{title}</dt>
+            <dd>{items.map((item) => <span key={item}>{item}</span>)}</dd>
           </div>
         ))}
-      </div>
+      </dl>
     </Section>
   );
 }

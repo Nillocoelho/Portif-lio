@@ -1,27 +1,27 @@
-import { Mail, MessageCircle, Code2 } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { contact, whatsappLink } from "@/data/contact";
 import { services } from "@/data/services";
 import { ContactForm } from "./ContactForm";
 import { Section } from "./Section";
-import { SectionHeading } from "./SectionHeading";
-import { GitHubIcon } from "./BrandIcons";
 
 export function Contact() {
   return (
-    <Section id="contato" className="contact-section">
-      <div className="contact-layout">
-        <div className="contact-copy">
-          <SectionHeading id="contato" eyebrow="Contato" title="Vamos tirar sua ideia do papel?"
-            description="Conte um pouco sobre seu projeto. Vamos conversar sobre a melhor solução para sua necessidade." />
-          <div className="direct-contact">
-            <a href={whatsappLink("Olá, Dan! Gostaria de conversar sobre um projeto.")} target="_blank" rel="noopener noreferrer">
-              <MessageCircle size={22} aria-hidden="true" /><span><strong>WhatsApp</strong><br />{contact.phone}</span>
-            </a>
-            <a href={`mailto:${contact.email}`}><Mail size={22} aria-hidden="true" /><span><strong>E-mail</strong><br />{contact.email}</span></a>
+    <Section id="contato" index="06" label="Contato" className="contact">
+      <h2 id="contato-title">Vamos tirar sua ideia do <em>papel?</em></h2>
+      <div className="contact-grid">
+        <div className="contact-direct">
+          <p className="contact-intro">Conte um pouco sobre o projeto. Respondo com os próximos passos e uma estimativa inicial.</p>
+          <div>
+            <span className="label">E-mail</span>
+            <a className="big" href={`mailto:${contact.email}`}>{contact.email}</a>
+          </div>
+          <div>
+            <span className="label">WhatsApp</span>
+            <a className="big" href={whatsappLink("Olá, Dan! Gostaria de conversar sobre um projeto.")} target="_blank" rel="noopener noreferrer">{contact.phone}</a>
           </div>
           <div className="contact-links">
-            <a className="text-link" href={contact.github} target="_blank" rel="noopener noreferrer"><GitHubIcon className="size-4" /> GitHub</a>
-            <a className="text-link" href={contact.repository} target="_blank" rel="noopener noreferrer"><Code2 size={18} aria-hidden="true" /> Repositório do portfólio</a>
+            <a className="link" href={contact.github} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
+            <a className="link" href={contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={16} aria-hidden="true" /></a>
           </div>
         </div>
         <ContactForm projectTypes={services.map(({ title }) => title)} />

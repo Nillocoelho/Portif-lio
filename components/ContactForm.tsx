@@ -37,7 +37,7 @@ export function ContactForm({ projectTypes }: { projectTypes: string[] }) {
 
   return (
     <form className="contact-form" method="post" onSubmit={handleSubmit} onChange={() => setPreparedLink("")} aria-describedby="form-consent">
-      <noscript><p>Ative o JavaScript para usar o formulário ou <a className="text-link" href={contact.whatsapp}>fale pelo WhatsApp</a>.</p></noscript>
+      <noscript><p>Ative o JavaScript para usar o formulário ou <a className="link" href={contact.whatsapp}>fale pelo WhatsApp</a>.</p></noscript>
       <div className="form-row">
         <label>Nome<input name="name" autoComplete="name" required maxLength={100} pattern={".*\\S.*"} placeholder="Seu nome" /></label>
         <label>E-mail<input name="email" type="email" autoComplete="email" required maxLength={254} placeholder="voce@exemplo.com" /></label>
@@ -59,9 +59,9 @@ export function ContactForm({ projectTypes }: { projectTypes: string[] }) {
         <input type="checkbox" name="consent" required />
         <span>Concordo em compartilhar estes dados com Dan Coelho pelo WhatsApp para receber retorno sobre meu projeto.</span>
       </label>
-      <button className="button button-primary" type="submit"><MessageCircle size={19} aria-hidden="true" /> Continuar no WhatsApp</button>
+      <button className="button" type="submit"><MessageCircle size={19} aria-hidden="true" /> Continuar no WhatsApp</button>
       <div role="status" className="form-feedback">
-        {preparedLink && <p>Mensagem pronta. Revise e confirme o envio no WhatsApp. <a className="text-link" href={preparedLink} target="_blank" rel="noopener noreferrer">Abrir novamente</a></p>}
+        {preparedLink && <p>Mensagem pronta. Revise e confirme o envio no WhatsApp. <a className="link" href={preparedLink} target="_blank" rel="noopener noreferrer">Abrir novamente</a></p>}
       </div>
     </form>
   );

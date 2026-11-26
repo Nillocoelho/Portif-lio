@@ -2,18 +2,17 @@ import { experiences } from "@/data/profile";
 
 export function Experience() {
   return (
-    <details id="experiencia" className="experience">
-      <summary>Experiência profissional</summary>
-      <ol className="experience-list">
+    <div id="experiencia" className="timeline">
+      <h3 className="subheading">Experiência</h3>
+      <ol>
         {experiences.map(({ company, role, period, summary, highlights }) => (
           <li key={company}>
-            <h3>{role}</h3>
-            <p className="experience-period">{company} · {period}</p>
-            <p>{summary}</p>
-            <ul>{highlights.map((item) => <li key={item}>{item}</li>)}</ul>
+            <p className="label">{period}</p>
+            <div><h4>{role}</h4><p className="company">{company}</p></div>
+            <div><p className="summary">{summary}</p><p className="highlights">{highlights.join(" · ")}</p></div>
           </li>
         ))}
       </ol>
-    </details>
+    </div>
   );
 }
